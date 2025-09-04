@@ -62,7 +62,7 @@ public class YourCart {
 	public void description()
 	{
 		String element =driver.findElement(description).getText();
-		System.out.println(element);
+		//System.out.println(element);
 	}
 	
 	public void screenshot1() throws IOException
@@ -79,7 +79,7 @@ public class YourCart {
 		driver.findElement(finish).click();
 		WebElement element = driver.findElement(By.xpath("//*[@id=\"checkout_complete_container\"]/h2"));
 		String actualr = element.getText();
-		System.out.println(actualr);
+		//System.out.println(actualr);
 		String expectedr = "Thank you for your order!";
 		Assert.assertEquals("Thank you for your order!", expectedr, actualr);
 		

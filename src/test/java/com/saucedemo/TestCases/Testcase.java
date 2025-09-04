@@ -1,16 +1,20 @@
 package com.saucedemo.TestCases;
 
+import java.awt.Desktop;
+import java.io.File;
 import java.io.IOException;
 import java.time.Duration;
-
+import java.util.List;
 
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
-
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.saucedemo.pom.LoginPage1;
 import com.saucedemo.pom.LogoutPage;
 import com.saucedemo.pom.ProductPage;
@@ -20,11 +24,14 @@ public class Testcase {
 	
 	
 	WebDriver driver;
+	ExtentReports extentr = new ExtentReports();
+	ExtentSparkReporter sparkr = new ExtentSparkReporter("sparkreport.html");
 	
 	
 	@BeforeTest
 	public void launchBrowser()
 	{
+		
 		driver = new ChromeDriver();
 		driver.get("https://www.saucedemo.com/");
 		driver.manage().window().maximize();
@@ -38,7 +45,10 @@ public class Testcase {
 		loginpage.enterUsername("standard_user");
 		loginpage.enterPassword("secret_sauce");
 		loginpage.ClickloginButton1();
+		
+		loginpage.alllist();
 		loginpage.screenshot();
+		
 		
 	}
 	
@@ -86,9 +96,10 @@ public class Testcase {
 	}
 	
 	@AfterTest
-	public void closebrowser() throws InterruptedException
+	public void closebrowser() 
 	{
 		driver.close();
+		
 	}
 	
 
